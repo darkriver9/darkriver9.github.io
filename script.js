@@ -1,0 +1,3 @@
+const toggle=document.getElementById('theme-toggle');
+function syncTheme(){const dark=document.documentElement.dataset.theme==='dark';toggle.setAttribute('aria-label',dark?'Switch to paper edition':'Switch to night edition');toggle.querySelector('.theme-icon').textContent=dark?'☼':'◐';toggle.querySelector('.theme-label').textContent=dark?'Paper edition':'Night edition'}
+toggle.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}syncTheme()});syncTheme();
