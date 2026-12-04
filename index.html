@@ -854,7 +854,12 @@ html .bg-mask,:root[data-theme="dark"] .bg-mask,:root:not([data-theme]) .bg-mask
 <a href="#projects" class="btn btn-primary">Featured Project</a><a href="#ctf" class="btn btn-purple">CVE Disclosures</a><a href="#certifications" class="btn btn-ghost">11 Certifications</a><a href="https://hackerone.com/dark_river" class="btn btn-primary" target="_blank" rel="noopener">HackerOne</a><a href="https://www.linkedin.com/in/muntadher-h-s7s3q/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 <div class="hero-terminal"><div class="term-bar"><span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span><span class="term-title">dark_river@research: ~/web-security</span><span class="term-meta">field dossier</span></div>
-<div class="term-body"><div class="term-line"><span class="prompt">$</span> whoami</div><div class="term-line out">Muntadher Hasan · dark_river</div><div class="term-line"><span class="prompt">$</span> focus</div><div class="term-line out">Web application penetration testing</div><div class="term-line"><span class="prompt">$</span> research --public</div><div class="term-line out">Microsoft · Weblate · Oracle</div><div class="term-line"><span class="prompt">$</span> scanner --recon</div><div class="term-line tone-ok">2 days → 3 hours</div></div>
+<div class="term-body" id="heroTerminal" aria-label="Animated terminal showing security research profile">
+<div class="term-cmd"><span class="prompt">$</span> <span class="cmd-text" data-command="whoami">whoami</span></div><div class="term-line out" data-output="Muntadher Hasan · dark_river">Muntadher Hasan · dark_river</div>
+<div class="term-cmd"><span class="prompt">$</span> <span class="cmd-text" data-command="focus">focus</span></div><div class="term-line out" data-output="Web application penetration testing">Web application penetration testing</div>
+<div class="term-cmd"><span class="prompt">$</span> <span class="cmd-text" data-command="research --public">research --public</span></div><div class="term-line out" data-output="Microsoft · Weblate · Oracle">Microsoft · Weblate · Oracle</div>
+<div class="term-cmd"><span class="prompt">$</span> <span class="cmd-text" data-command="scanner --recon">scanner --recon</span></div><div class="term-line tone-ok" data-output="2 days → 3 hours">2 days → 3 hours</div>
+</div>
 <div class="term-tmux"><span class="seg seg-index">[0]</span><span class="seg seg-active">0:research*</span><span class="seg">1:recon</span><span class="seg">2:reports</span><span class="seg seg-right">11 certs · +10 CVEs</span></div>
 </div></div></section>
 
@@ -918,6 +923,30 @@ html .bg-mask,:root[data-theme="dark"] .bg-mask,:root:not([data-theme]) .bg-mask
 </main>
 <footer class="fade-in"><p>Muntadher Hasan &nbsp;·&nbsp; <span>Web Application Penetration Tester</span> &nbsp;·&nbsp; Iraq</p></footer>
 <script>
-(()=>{const root=document.documentElement,btn=document.getElementById('themeToggle'),mq=window.matchMedia('(prefers-color-scheme: dark)');function isDark(){return root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':mq.matches}function sync(){btn.classList.toggle('is-dark',isDark());btn.setAttribute('aria-pressed',String(isDark()))}btn.addEventListener('click',()=>{const next=isDark()?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('theme',next)}catch(e){}sync()});mq.addEventListener?.('change',sync);sync();const toggle=document.getElementById('navToggle'),nav=document.getElementById('navLinksList');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal,.fade-in').forEach(el=>obs.observe(el));})();
+(()=>{const root=document.documentElement,btn=document.getElementById('themeToggle'),mq=window.matchMedia('(prefers-color-scheme: dark)');function isDark(){return root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':mq.matches}function sync(){btn.classList.toggle('is-dark',isDark());btn.setAttribute('aria-pressed',String(isDark()))}btn.addEventListener('click',()=>{const next=isDark()?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('theme',next)}catch(e){}sync()});mq.addEventListener?.('change',sync);sync();const toggle=document.getElementById('navToggle'),nav=document.getElementById('navLinksList');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal,.fade-in').forEach(el=>obs.observe(el));
+const terminal=document.getElementById('heroTerminal'),reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(terminal&&!reduceMotion.matches){
+const commands=Array.from(terminal.querySelectorAll('.cmd-text')),outputs=Array.from(terminal.querySelectorAll('[data-output]'));
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function typeInto(el,value,speed,cursor){
+el.textContent='';
+el.after(cursor);
+for(const char of Array.from(value)){el.textContent+=char;await pause(speed);}
+cursor.remove();
+}
+(async function animateTerminal(){
+while(!reduceMotion.matches){
+for(let i=0;i<commands.length;i++){
+const cursor=document.createElement('span');cursor.className='term-cursor';cursor.setAttribute('aria-hidden','true');
+await typeInto(commands[i],commands[i].dataset.command,42,cursor);
+await pause(320);
+await typeInto(outputs[i],outputs[i].dataset.output,24,cursor);
+await pause(720);
+}
+await pause(650);
+}
+})();
+}
+})();
 </script>
 </body></html>
