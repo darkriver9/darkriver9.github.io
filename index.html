@@ -935,15 +935,13 @@ for(const char of Array.from(value)){el.textContent+=char;await pause(speed);}
 cursor.remove();
 }
 (async function animateTerminal(){
-while(!reduceMotion.matches){
 for(let i=0;i<commands.length;i++){
 const cursor=document.createElement('span');cursor.className='term-cursor';cursor.setAttribute('aria-hidden','true');
 await typeInto(commands[i],commands[i].dataset.command,42,cursor);
 await pause(320);
 await typeInto(outputs[i],outputs[i].dataset.output,24,cursor);
-await pause(720);
-}
-await pause(650);
+cursor.remove();
+await pause(360);
 }
 })();
 }
